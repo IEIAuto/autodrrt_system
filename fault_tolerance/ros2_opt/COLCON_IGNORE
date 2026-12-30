@@ -1,0 +1,2 @@
+# Standalone patched ROS 2 / DDS source tree for fault-tolerant communication.
+# Build separately rather than inline inside an Autoware colcon workspace.
