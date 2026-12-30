@@ -1,4 +1,4 @@
-#include "system_monitor/system_monitor.hpp"
+#include "autodrrt_system_monitor/system_monitor.hpp"
 
 SystemMonitor::SystemMonitor(const std::string & node_name, const rclcpp::NodeOptions & node_options)
 : rclcpp::Node(node_name, node_options),

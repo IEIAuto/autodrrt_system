@@ -9,7 +9,7 @@ autodrrt_system/
 ├── distributed_compute/      # Multi-SoC heterogeneous distributed launch & parallel execution (from autodrrt.computing/distribute)
 ├── fault_tolerance/
 │   └── ros2_opt/             # Patched ROS 2 / Fast-DDS / CycloneDDS stack for fault-tolerant communication (from autodrrt.core/ros2_opt)
-├── monitor_system/           # ROS 2 diagnostic monitors: node_state_monitor, system_monitor, topic_state_monitor
+├── monitor_system/           # ROS 2 diagnostic monitors: node_state_monitor, autodrrt_system_monitor
 ├── time_sync/                # Cross-platform PTP / gPTP / PPS time synchronization configs & scripts
 └── .github/
     └── CODEOWNERS            # * @IEIAuto/maintainers
@@ -17,7 +17,8 @@ autodrrt_system/
 
 ## Notes on Colcon Workspace Isolation
 
-- `distributed_compute/`, `fault_tolerance/ros2_opt/`, and `monitor_system/` each include a `COLCON_IGNORE` marker so importing `autodrrt_system` via `AutoDRRT/repos/common.repos` does not conflict with standard `colcon build` in an Autoware workspace (e.g., duplicate package names in `autodrrt_application/system` or standalone ROS 2 source packages in `ros2_opt`).
+- `distributed_compute/` and `fault_tolerance/ros2_opt/` include `COLCON_IGNORE` markers so importing `autodrrt_system` via `AutoDRRT/repos/common.repos` does not conflict with standard `colcon build` in an Autoware workspace.
+- `monitor_system/` (`node_state_monitor`, `autodrrt_system_monitor`) has no package-name conflicts with Autoware and can be built directly in the workspace.
 - Build each sub-workspace explicitly when deploying distributed execution, fault-tolerant ROS 2, or standalone monitoring.
 
 ## Maintainer Team

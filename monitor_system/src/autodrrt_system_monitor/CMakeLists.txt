@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
-project(system_monitor)
+project(autodrrt_system_monitor)
 
 ####################################################################
 # Default to C99
@@ -30,7 +30,7 @@ include_directories(
   include
 )
 
-add_library(system_monitor SHARED
+add_library(autodrrt_system_monitor SHARED
   src/system_monitor.cpp
 )
 
@@ -40,13 +40,13 @@ set(lib_dependencies
   diagnostic_updater
   diagnostic_msgs
 )
-ament_target_dependencies(system_monitor ${lib_dependencies})
+ament_target_dependencies(autodrrt_system_monitor ${lib_dependencies})
 #############################################################
 
 # build exe ##########################################################
 add_executable(system_monitor_node src/system_monitor_node.cpp)
 ament_target_dependencies(system_monitor_node ${lib_dependencies})
-target_link_libraries(system_monitor_node system_monitor)
+target_link_libraries(system_monitor_node autodrrt_system_monitor)
 ###############################################################
 
 # install ############################################################
@@ -56,7 +56,7 @@ install(TARGETS
 )
 
 install(TARGETS
-  system_monitor
+  autodrrt_system_monitor
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
   RUNTIME DESTINATION bin
