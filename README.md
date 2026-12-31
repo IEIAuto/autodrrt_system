@@ -1,5 +1,7 @@
 # AutoDRRT System (`autodrrt_system`)
 
+This repository is a sub-repository of [AutoDRRT](https://github.com/IEIAuto/AutoDRRT).
+
 [English](README.md) | [简体中文](README.zh-CN.md)
 
 System-layer operational capabilities for **AutoDRRT 4.0** across x86_64, NVIDIA Jetson Orin/Thor, and Horizon Journey 6 (J6) platforms: ROS 2 node/resource health monitoring and cross-platform time synchronization.
@@ -11,9 +13,7 @@ System-layer operational capabilities for **AutoDRRT 4.0** across x86_64, NVIDIA
 ```text
 autodrrt_system/
 ├── monitor_system/               # ROS 2 diagnostic monitors: node_state_monitor, autodrrt_system_monitor
-├── time_sync/                    # Cross-platform PTP / gPTP / PPS time synchronization configs & scripts
-└── .github/
-    └── CODEOWNERS                # * @IEIAuto/maintainers
+└── time_sync/                    # Cross-platform PTP / gPTP / PPS time synchronization configs & scripts
 ```
 
 ## Quick Start
@@ -29,7 +29,3 @@ ros2 launch autodrrt_system_monitor system_monitor.launch.xml network_card_id:=e
 ```
 
 `monitor_system/` (`node_state_monitor`, `autodrrt_system_monitor`) has no package-name conflicts with Autoware and can be built directly alongside `autodrrt_middleware/autoware_opt`.
-
-## Maintainer Team
-
-Owned by `@IEIAuto/maintainers` (see [`.github/CODEOWNERS`](.github/CODEOWNERS)). All changes must be submitted via feature branches and Pull Requests.
